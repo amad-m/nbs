@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>دفتر السيارة</title>
+<meta name="theme-color" content="#0b1220">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Cpath d='M12 40h40M18 40l4-14h20l4 14' stroke='%2334d399' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='22' cy='44' r='4' fill='%2334d399'/%3E%3Ccircle cx='42' cy='44' r='4' fill='%2334d399'/%3E%3C/svg%3E">
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+:root{--bg:#0b1220;--card:#151e30;--card2:#1c2740;--line:#27324c;--txt:#e8eefc;--mut:#93a2c0;--ok:#34d399;--warn:#fbbf24;--bad:#f87171;--acc:#60a5fa}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif}
+body{padding-bottom:84px}
+header{position:sticky;top:0;z-index:5;background:linear-gradient(180deg,#101a2c,#0b1220);border-bottom:1px solid var(--line);padding:14px 16px}
+.hrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1{font-size:17px;margin:0;font-weight:700}
+.odo{font-size:13px;color:var(--mut);margin-top:4px}
+main{padding:14px 14px 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.card h2{font-size:14px;margin:0 0 10px;color:var(--mut);font-weight:600}
+.big{font-size:24px;font-weight:800}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:var(--card2);border-radius:12px;padding:12px}
+.stat .l{font-size:12px;color:var(--mut);margin-bottom:6px}
+.stat .v{font-size:17px;font-weight:700}
+label{display:block;font-size:12px;color:var(--mut);margin:10px 0 5px}
+textarea{resize:vertical}
+input,select,textarea{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:#0f1829;color:var(--txt);font-size:15px;font-family:inherit}
+button{font-family:inherit;font-size:15px;border:0;border-radius:10px;padding:12px 14px;background:var(--acc);color:#06142b;font-weight:700}
+button.sec{background:var(--card2);color:var(--txt);border:1px solid var(--line);font-weight:600}
+button.sm{padding:8px 10px;font-size:13px}
+button.danger{background:transparent;color:var(--bad);border:1px solid #42283a}
+.row{display:flex;gap:8px;align-items:center}
+.row>*{flex:1}
+.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.item .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.name{font-weight:700;font-size:15px}
+.sub{font-size:12px;color:var(--mut);margin-top:4px;line-height:1.7}
+.amt{font-weight:800;white-space:nowrap}
+.bar{height:7px;background:#0f1829;border-radius:99px;overflow:hidden;margin-top:10px}
+.bar>i{display:block;height:100%;border-radius:99px}
+.tag{display:inline-block;font-size:11px;padding:3px 8px;border-radius:99px;font-weight:700}
+.t-ok{background:rgba(52,211,153,.15);color:var(--ok)}
+.t-warn{background:rgba(251,191,36,.15);color:var(--warn)}
+.t-bad{background:rgba(248,113,113,.15);color:var(--bad)}
+nav{position:fixed;inset-inline:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);background:#101a2c;border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+nav button{background:none;color:var(--mut);font-size:11px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0}
+nav button.on{color:var(--acc)}
+nav svg{width:22px;height:22px}
+.empty{text-align:center;color:var(--mut);font-size:13px;padding:24px 10px;line-height:1.9}
+.fab{position:fixed;inset-inline-start:16px;bottom:calc(86px + env(safe-area-inset-bottom));width:54px;height:54px;border-radius:50%;background:var(--acc);color:#06142b;font-size:28px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:0}
+dialog{border:0;background:var(--card);color:var(--txt);border-radius:16px;padding:16px;width:min(94vw,440px);max-height:88vh}
+dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog h3{margin:0 0 6px;font-size:16px}
+.mt{margin-top:14px}
+.catline{display:flex;justify-content:space-between;font-size:13px;padding:7px 0;border-bottom:1px dashed var(--line)}
+.catline:last-child{border:0}
+</style>
+</head>
+<body>
+<header>
+  <div class="hrow">
+    <div>
+      <h1 id="vname">سيارتي</h1>
+      <div class="odo" id="vodo"></div>
+    </div>
+    <button class="sec sm" onclick="askOdo()">تحديث العدّاد</button>
+  </div>
+</header>
+<main id="view"></main>
+<button class="fab" id="fab" onclick="fabAction()">+</button>
+<nav>
+  <button id="t-home" class="on" onclick="go('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg>الرئيسية</button>
+  <button id="t-exp" onclick="go('exp')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18v12H3zM3 11h18M7 15h4"/></svg>المصاريف</button>
+  <button id="t-mnt" onclick="go('mnt')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>الصيانة</button>
+  <button id="t-set" onclick="go('set')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>إعدادات</button>
+</nav>
+
+<dialog id="dlg"><div id="dlgBody"></div></dialog>
+
+<script>
+// --- helpers-start (pure, tested)
+function addMonths(iso, m){
+  const [y, mo, d] = iso.split('-').map(Number);
+  const t = y * 12 + (mo - 1) + m;
+  const ny = Math.floor(t / 12), nm = t % 12;
+  const last = new Date(ny, nm + 1, 0).getDate();
+  const nd = Math.min(d, last);
+  return ny + '-' + String(nm + 1).padStart(2,'0') + '-' + String(nd).padStart(2,'0');
+}
+function daysBetween(a, b){
+  return Math.round((new Date(b+'T00:00:00') - new Date(a+'T00:00:00')) / 86400000);
+}
+// progress 0..1 and remaining, by whichever interval (km / months) is closer to due
+function dueInfo(item, odo, today){
+  let pKm = null, remKm = null, pDay = null, remDay = null, nextDate = null;
+  if (item.km > 0){ remKm = (item.lastKm + item.km) - odo; pKm = 1 - remKm / item.km; }
+  if (item.mo > 0 && item.lastDate){
+    nextDate = addMonths(item.lastDate, item.mo);
+    remDay = daysBetween(today, nextDate);
+    pDay = 1 - remDay / (item.mo * 30.44);
+  }
+  const p = Math.max(pKm === null ? -9 : pKm, pDay === null ? -9 : pDay);
+  const over = (remKm !== null && remKm <= 0) || (remDay !== null && remDay <= 0);
+  const soon = !over && ((remKm !== null && remKm <= item.km * 0.15) || (remDay !== null && remDay <= 15));
+  return {p: Math.max(0, Math.min(1, p)), remKm, remDay, nextDate, state: over ? 'bad' : (soon ? 'warn' : 'ok')};
+}
+// --- helpers-end
+
+const CATS = ['وقود','زيت محرك','فلاتر','قطع غيار','صيانة وأجور','إطارات','تأمين وأوراق','غسيل','أخرى'];
+const DEFAULT_MNT = [
+  ['زيت المحرك + فلتر الزيت',5000,6],['فلتر الهواء',10000,12],['فلتر البنزين',20000,24],
+  ['فلتر المكيف',15000,12],['البوجيهات (شمعات)',30000,0],['فحمات الفرامل الأمامية',25000,0],
+  ['سائل التبريد',40000,24],['زيت غير السرعة (الجير)',40000,0],['سير التيمنك',80000,0],
+  ['دوران الإطارات',10000,0]
+];
+const K='carcare_v2';
+let S = load();
+let tab='home';
+
+function load(){
+  try{ const r=JSON.parse(localStorage.getItem(K)); if(r&&r.v) return r; }catch(e){}
+  const t=today();
+  return {v:{name:'سيارتي',odo:0,startOdo:0,cur:'ل.س'},
+    exp:[],
+    mnt:DEFAULT_MNT.map(([name,km,mo],i)=>({id:'m'+i,name,km,mo,lastKm:0,lastDate:t}))};
+}
+function save(){ localStorage.setItem(K,JSON.stringify(S)); }
+function today(){ const d=new Date(); return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10); }
+function nf(n){ return Math.round(n).toLocaleString('en-US'); }
+function money(n){ return nf(n)+' '+S.v.cur; }
+function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
+function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
+
+function go(t){ tab=t; render(); }
+function render(){
+  document.getElementById('vname').textContent=S.v.name||'سيارتي';
+  document.getElementById('vodo').textContent='العدّاد: '+nf(S.v.odo)+' كم';
+  ['home','exp','mnt','set'].forEach(t=>document.getElementById('t-'+t).className = t===tab?'on':'');
+  document.getElementById('fab').style.display = (tab==='exp'||tab==='mnt'||tab==='home')?'flex':'none';
+  document.getElementById('view').innerHTML = ({home:vHome,exp:vExp,mnt:vMnt,set:vSet})[tab]();
+  window.scrollTo(0,0);
+}
+function fabAction(){ tab==='mnt' ? editMnt() : editExp(); }
+
+/* ---------- الرئيسية ---------- */
+function vHome(){
+  const m=today().slice(0,7);
+  const tot=S.exp.reduce((a,e)=>a+e.amt,0);
+  const mon=S.exp.filter(e=>e.date.slice(0,7)===m).reduce((a,e)=>a+e.amt,0);
+  const km=Math.max(0,S.v.odo-(S.v.startOdo||0));
+  const perKm=km>0?tot/km:0;
+  const fuel=S.exp.filter(e=>e.cat==='وقود').reduce((a,e)=>a+e.amt,0);
+  const due=S.mnt.map(i=>({i,d:dueInfo(i,S.v.odo,today())})).sort((a,b)=>b.d.p-a.d.p).slice(0,3);
+  const cats={};
+  S.exp.filter(e=>e.date.slice(0,7)===m).forEach(e=>cats[e.cat]=(cats[e.cat]||0)+e.amt);
+  const catRows=Object.entries(cats).sort((a,b)=>b[1]-a[1])
+    .map(([c,v])=>`<div class="catline"><span>${esc(c)}</span><b>${money(v)}</b></div>`).join('');
+  return `
+  <div class="card"><h2>مصروف هذا الشهر</h2><div class="big">${money(mon)}</div>
+    <div class="sub">الإجمالي الكلي: ${money(tot)}</div></div>
+  <div class="grid2">
+    <div class="stat"><div class="l">التكلفة لكل كم</div><div class="v">${perKm?money(perKm):'—'}</div></div>
+    <div class="stat"><div class="l">مسافة مقطوعة</div><div class="v">${nf(km)} كم</div></div>
+    <div class="stat"><div class="l">إجمالي الوقود</div><div class="v">${money(fuel)}</div></div>
+    <div class="stat"><div class="l">عدد العمليات</div><div class="v">${S.exp.length}</div></div>
+  </div>
+  <div class="card"><h2>أقرب صيانة مستحقة</h2>${due.map(x=>mntRow(x.i,x.d,true)).join('')||'<div class="empty">لا عناصر</div>'}</div>
+  ${catRows?`<div class="card"><h2>توزيع مصاريف هذا الشهر</h2>${catRows}</div>`:''}`;
+}
+
+/* ---------- المصاريف ---------- */
+function vExp(){
+  const list=[...S.exp].sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id));
+  if(!list.length) return `<div class="empty">لا مصاريف بعد.<br>اضغط زر + لإضافة أول مصروف.</div>`;
+  let out='',lastM='';
+  list.forEach(e=>{
+    if(e.date.slice(0,7)!==lastM){
+      lastM=e.date.slice(0,7);
+      const t=S.exp.filter(x=>x.date.slice(0,7)===lastM).reduce((a,x)=>a+x.amt,0);
+      out+=`<div class="card" style="padding:10px 14px;margin-bottom:8px"><div class="catline" style="border:0"><span>${lastM}</span><b>${money(t)}</b></div></div>`;
+    }
+    out+=`<div class="item"><div class="top">
+      <div><div class="name">${esc(e.cat)}</div>
+      <div class="sub">${e.date}${e.odo?' • '+nf(e.odo)+' كم':''}${e.note?'<br>'+esc(e.note):''}</div></div>
+      <div style="text-align:left"><div class="amt">${money(e.amt)}</div>
+      <div class="row mt" style="gap:6px"><button class="sec sm" onclick="editExp('${e.id}')">تعديل</button>
+      <button class="danger sm" onclick="delExp('${e.id}')">حذف</button></div></div>
+    </div></div>`;
+  });
+  return out;
+}
+function editExp(id,preset){
+  const e=S.exp.find(x=>x.id===id)||Object.assign({date:today(),cat:'وقود',amt:'',odo:S.v.odo,note:''},preset||{});
+  openDlg(`<h3>${id?'تعديل مصروف':'مصروف جديد'}</h3>
+   <label>النوع</label><select id="f-cat">${CATS.map(c=>`<option ${c===e.cat?'selected':''}>${c}</option>`).join('')}</select>
+   <label>المبلغ (${S.v.cur})</label><input id="f-amt" type="number" inputmode="decimal" value="${e.amt}">
+   <label>التاريخ</label><input id="f-date" type="date" value="${e.date}">
+   <label>قراءة العدّاد (كم)</label><input id="f-odo" type="number" inputmode="numeric" value="${e.odo||''}">
+   <label>ملاحظة</label><input id="f-note" value="${esc(e.note||'')}">
+   <div class="row mt"><button onclick="saveExp('${id||''}')">حفظ</button><button class="sec" onclick="dlg.close()">إلغاء</button></div>`);
+}
+function saveExp(id){
+  const amt=parseFloat(document.getElementById('f-amt').value);
+  if(!(amt>=0)||isNaN(amt)) return alert('أدخل المبلغ');
+  const o={id:id||uid(),cat:document.getElementById('f-cat').value,amt,
+    date:document.getElementById('f-date').value||today(),
+    odo:parseInt(document.getElementById('f-odo').value)||0,
+    note:document.getElementById('f-note').value.trim()};
+  id ? S.exp[S.exp.findIndex(x=>x.id===id)]=o : S.exp.push(o);
+  if(o.odo>S.v.odo) S.v.odo=o.odo;
+  save(); dlg.close(); render();
+}
+function delExp(id){ if(confirm('حذف هذا المصروف؟')){ S.exp=S.exp.filter(x=>x.id!==id); save(); render(); } }
+
+/* ---------- الصيانة ---------- */
+function vMnt(){
+  const rows=S.mnt.map(i=>({i,d:dueInfo(i,S.v.odo,today())})).sort((a,b)=>b.d.p-a.d.p);
+  if(!rows.length) return `<div class="empty">لا عناصر صيانة.<br>اضغط + لإضافة عنصر.</div>`;
+  return rows.map(x=>mntRow(x.i,x.d)).join('');
+}
+function mntRow(i,d,compact){
+  const col=d.state==='bad'?'var(--bad)':d.state==='warn'?'var(--warn)':'var(--ok)';
+  const txt=d.state==='bad'?'مستحقة الآن':d.state==='warn'?'قريباً':'سليم';
+  let s=[];
+  if(d.remKm!==null) s.push(d.remKm>0?`باقي ${nf(d.remKm)} كم`:`متأخر ${nf(-d.remKm)} كم`);
+  if(d.remDay!==null) s.push(d.remDay>0?`باقي ${d.remDay} يوم`:`متأخر ${-d.remDay} يوم`);
+  return `<div class="item"><div class="top">
+    <div><div class="name">${esc(i.name)}</div>
+      <div class="sub">${s.join(' • ')}<br>كل ${i.km?nf(i.km)+' كم':''}${i.km&&i.mo?' أو ':''}${i.mo?i.mo+' شهر':''} • آخر مرة: ${nf(i.lastKm)} كم (${i.lastDate||'—'})</div></div>
+    <span class="tag t-${d.state}">${txt}</span></div>
+    <div class="bar"><i style="width:${(d.p*100).toFixed(0)}%;background:${col}"></i></div>
+    ${compact?'':`<div class="row mt"><button class="sm" onclick="doneMnt('${i.id}')">تمت الصيانة</button>
+    <button class="sec sm" onclick="editMnt('${i.id}')">تعديل</button>
+    <button class="danger sm" onclick="delMnt('${i.id}')">حذف</button></div>`}</div>`;
+}
+function editMnt(id){
+  const i=S.mnt.find(x=>x.id===id)||{name:'',km:5000,mo:0,lastKm:S.v.odo,lastDate:today()};
+  openDlg(`<h3>${id?'تعديل عنصر':'عنصر صيانة جديد'}</h3>
+   <label>الاسم</label><input id="g-name" value="${esc(i.name)}">
+   <label>كل كم (كيلومتر) — 0 للتجاهل</label><input id="g-km" type="number" inputmode="numeric" value="${i.km}">
+   <label>أو كل (شهر) — 0 للتجاهل</label><input id="g-mo" type="number" inputmode="numeric" value="${i.mo}">
+   <label>عدّاد آخر صيانة</label><input id="g-lk" type="number" inputmode="numeric" value="${i.lastKm}">
+   <label>تاريخ آخر صيانة</label><input id="g-ld" type="date" value="${i.lastDate||today()}">
+   <div class="row mt"><button onclick="saveMnt('${id||''}')">حفظ</button><button class="sec" onclick="dlg.close()">إلغاء</button></div>`);
+}
+function saveMnt(id){
+  const name=document.getElementById('g-name').value.trim();
+  if(!name) return alert('أدخل اسم العنصر');
+  const o={id:id||uid(),name,km:parseInt(document.getElementById('g-km').value)||0,
+    mo:parseInt(document.getElementById('g-mo').value)||0,
+    lastKm:parseInt(document.getElementById('g-lk').value)||0,
+    lastDate:document.getElementById('g-ld').value||today()};
+  if(!o.km&&!o.mo) return alert('حدد المسافة أو المدة على الأقل');
+  id ? S.mnt[S.mnt.findIndex(x=>x.id===id)]=o : S.mnt.push(o);
+  save(); dlg.close(); render();
+}
+function delMnt(id){ if(confirm('حذف هذا العنصر؟')){ S.mnt=S.mnt.filter(x=>x.id!==id); save(); render(); } }
+function doneMnt(id){
+  const i=S.mnt.find(x=>x.id===id);
+  openDlg(`<h3>تمت صيانة: ${esc(i.name)}</h3>
+   <label>قراءة العدّاد الآن (كم)</label><input id="d-odo" type="number" inputmode="numeric" value="${S.v.odo}">
+   <label>التاريخ</label><input id="d-date" type="date" value="${today()}">
+   <label>التكلفة (${S.v.cur}) — اتركها فارغة إن لم ترغب بتسجيل مصروف</label><input id="d-amt" type="number" inputmode="decimal">
+   <div class="row mt"><button onclick="confirmDone('${id}')">تأكيد</button><button class="sec" onclick="dlg.close()">إلغاء</button></div>`);
+}
+function confirmDone(id){
+  const i=S.mnt.find(x=>x.id===id);
+  const odo=parseInt(document.getElementById('d-odo').value)||S.v.odo;
+  const date=document.getElementById('d-date').value||today();
+  const amt=parseFloat(document.getElementById('d-amt').value);
+  i.lastKm=odo; i.lastDate=date;
+  if(odo>S.v.odo) S.v.odo=odo;
+  if(!isNaN(amt)&&amt>0){
+    const cat = /زيت/.test(i.name)?'زيت محرك' : /فلتر/.test(i.name)?'فلاتر' : 'صيانة وأجور';
+    S.exp.push({id:uid(),cat,amt,date,odo,note:i.name});
+  }
+  save(); dlg.close(); render();
+}
+
+/* ---------- إعدادات ---------- */
+function vSet(){
+  return `<div class="card"><h2>بيانات السيارة</h2>
+    <label>اسم السيارة</label><input id="s-name" value="${esc(S.v.name)}">
+    <label>العدّاد الحالي (كم)</label><input id="s-odo" type="number" inputmode="numeric" value="${S.v.odo}">
+    <label>عدّاد البداية (لحساب التكلفة لكل كم)</label><input id="s-start" type="number" inputmode="numeric" value="${S.v.startOdo||0}">
+    <label>رمز العملة</label><input id="s-cur" value="${esc(S.v.cur)}">
+    <div class="mt"><button onclick="saveSet()">حفظ</button></div></div>
+  <div class="card"><h2>النسخ الاحتياطي</h2>
+    <div class="sub">البيانات محفوظة داخل هذا الجهاز فقط. احفظ نسخة احتياطية من وقت لآخر.</div>
+    <div class="row mt"><button class="sec" onclick="exportData()">نسخة احتياطية / استعادة</button>
+    <button class="sec" onclick="document.getElementById('imp').click()">استيراد ملف</button></div>
+    <input id="imp" type="file" accept="application/json" style="display:none" onchange="importData(this)">
+    <div class="mt"><button class="danger" onclick="wipe()">حذف كل البيانات</button></div></div>
+  <div class="card"><h2>معلومات</h2><div class="sub">دفتر السيارة — يعمل دون إنترنت. لإضافته كتطبيق: من قائمة المتصفح اختر «إضافة إلى الشاشة الرئيسية».</div></div>`;
+}
+function saveSet(){
+  S.v.name=document.getElementById('s-name').value.trim()||'سيارتي';
+  S.v.odo=parseInt(document.getElementById('s-odo').value)||0;
+  S.v.startOdo=parseInt(document.getElementById('s-start').value)||0;
+  S.v.cur=document.getElementById('s-cur').value.trim()||'ل.س';
+  save(); render();
+}
+function askOdo(){
+  const v=prompt('قراءة العدّاد الحالية (كم)',S.v.odo);
+  if(v!==null){ const n=parseInt(v); if(!isNaN(n)&&n>=0){ S.v.odo=n; save(); render(); } }
+}
+function exportData(){
+  openDlg(`<h3>نسخة احتياطية</h3>
+   <div class="sub">انسخ النص واحفظه في ملاحظاتك أو أرسله لنفسك. للاستعادة: الصق النص هنا واضغط «استعادة».</div>
+   <label>بيانات التطبيق</label><textarea id="bk" rows="7">${esc(JSON.stringify(S))}</textarea>
+   <div class="row mt"><button onclick="copyBk()">نسخ</button><button class="sec" onclick="restoreBk()">استعادة</button></div>
+   <div class="row mt"><button class="sec" onclick="dlFile()">تنزيل ملف</button><button class="sec" onclick="dlg.close()">إغلاق</button></div>`);
+}
+function copyBk(){
+  const t=document.getElementById('bk'); t.select();
+  (navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject())
+    .then(()=>alert('تم النسخ')).catch(()=>{ document.execCommand('copy'); alert('تم النسخ'); });
+}
+function restoreBk(){
+  try{ const d=JSON.parse(document.getElementById('bk').value);
+    if(!d.v||!Array.isArray(d.exp)||!Array.isArray(d.mnt)) throw 0;
+    S=d; save(); dlg.close(); render(); alert('تمت الاستعادة');
+  }catch(e){ alert('النص غير صالح'); }
+}
+function dlFile(){
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));
+  a.download='carcare-backup-'+today()+'.json'; a.click();
+}
+function importData(inp){
+  const f=inp.files[0]; if(!f) return;
+  const r=new FileReader();
+  r.onload=()=>{ try{ const d=JSON.parse(r.result);
+    if(!d.v||!Array.isArray(d.exp)||!Array.isArray(d.mnt)) throw 0;
+    S=d; save(); render(); alert('تم الاستيراد');
+  }catch(e){ alert('ملف غير صالح'); } };
+  r.readAsText(f); inp.value='';
+}
+function wipe(){ if(confirm('سيتم حذف كل المصاريف والصيانات. متابعة؟')){ localStorage.removeItem(K); S=load(); save(); render(); } }
+
+function openDlg(html){ document.getElementById('dlgBody').innerHTML=html; dlg.showModal(); }
+render();
+
+if(location.hash==='#test'){ // فحص سريع لحسابات الاستحقاق
+  console.assert(addMonths('2026-01-31',1)==='2026-02-28','addMonths');
+  console.assert(dueInfo({km:5000,mo:0,lastKm:10000,lastDate:'2026-01-01'},15000,'2026-01-01').state==='bad','due km');
+  console.log('self-test done');
+}
+</script>
+</body>
+</html>
