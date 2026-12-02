@@ -7,6 +7,8 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     defaults:
       run:
         working-directory: car-care-app
@@ -24,6 +26,18 @@ jobs:
         with:
           gradle-version: '8.9'
       - run: gradle assembleDebug test --no-daemon --stacktrace
+      - name: Commit APKs to branch
+        working-directory: ${{ github.workspace }}
+        run: |
+          mkdir -p apks
+          cp car-care-app/app/build/outputs/apk/debug/app-debug.apk apks/car-care-compose.apk
+          cp car-care-app/webapp/build/outputs/apk/debug/webapp-debug.apk apks/car-care-webview.apk
+          ls -l apks
+          git config user.name github-actions
+          git config user.email github-actions@github.com
+          git add -f apks
+          git commit -m "APK build #$GITHUB_RUN_NUMBER" || exit 0
+          git push origin HEAD:car-care-app
       - uses: actions/upload-artifact@v4
         with:
           name: apk
