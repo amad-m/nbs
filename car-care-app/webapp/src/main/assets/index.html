@@ -2,83 +2,252 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,maximum-scale=1">
 <title>دفتر السيارة</title>
-<meta name="theme-color" content="#0b1220">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1220'/%3E%3Cpath d='M12 40h40M18 40l4-14h20l4 14' stroke='%2334d399' stroke-width='4' fill='none' stroke-linecap='round'/%3E%3Ccircle cx='22' cy='44' r='4' fill='%2334d399'/%3E%3Ccircle cx='42' cy='44' r='4' fill='%2334d399'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#080E1B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23080E1B'/%3E%3Cpath d='M13 39h38M19 39l5-15h16l5 15' stroke='%2334D399' stroke-width='3.5' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='23' cy='44' r='4' fill='%2334D399'/%3E%3Ccircle cx='41' cy='44' r='4' fill='%2334D399'/%3E%3C/svg%3E">
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-:root{--bg:#0b1220;--card:#151e30;--card2:#1c2740;--line:#27324c;--txt:#e8eefc;--mut:#93a2c0;--ok:#34d399;--warn:#fbbf24;--bad:#f87171;--acc:#60a5fa}
-html,body{margin:0;padding:0;background:var(--bg);color:var(--txt);font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif}
-body{padding-bottom:84px}
-header{position:sticky;top:0;z-index:5;background:linear-gradient(180deg,#101a2c,#0b1220);border-bottom:1px solid var(--line);padding:14px 16px}
-.hrow{display:flex;align-items:center;justify-content:space-between;gap:10px}
-h1{font-size:17px;margin:0;font-weight:700}
-.odo{font-size:13px;color:var(--mut);margin-top:4px}
-main{padding:14px 14px 10px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
-.card h2{font-size:14px;margin:0 0 10px;color:var(--mut);font-weight:600}
-.big{font-size:24px;font-weight:800}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.stat{background:var(--card2);border-radius:12px;padding:12px}
-.stat .l{font-size:12px;color:var(--mut);margin-bottom:6px}
-.stat .v{font-size:17px;font-weight:700}
-label{display:block;font-size:12px;color:var(--mut);margin:10px 0 5px}
-textarea{resize:vertical}
-input,select,textarea{width:100%;padding:11px 12px;border-radius:10px;border:1px solid var(--line);background:#0f1829;color:var(--txt);font-size:15px;font-family:inherit}
-button{font-family:inherit;font-size:15px;border:0;border-radius:10px;padding:12px 14px;background:var(--acc);color:#06142b;font-weight:700}
-button.sec{background:var(--card2);color:var(--txt);border:1px solid var(--line);font-weight:600}
-button.sm{padding:8px 10px;font-size:13px}
-button.danger{background:transparent;color:var(--bad);border:1px solid #42283a}
-.row{display:flex;gap:8px;align-items:center}
-.row>*{flex:1}
-.item{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
-.item .top{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
-.name{font-weight:700;font-size:15px}
-.sub{font-size:12px;color:var(--mut);margin-top:4px;line-height:1.7}
-.amt{font-weight:800;white-space:nowrap}
-.bar{height:7px;background:#0f1829;border-radius:99px;overflow:hidden;margin-top:10px}
-.bar>i{display:block;height:100%;border-radius:99px}
-.tag{display:inline-block;font-size:11px;padding:3px 8px;border-radius:99px;font-weight:700}
-.t-ok{background:rgba(52,211,153,.15);color:var(--ok)}
-.t-warn{background:rgba(251,191,36,.15);color:var(--warn)}
-.t-bad{background:rgba(248,113,113,.15);color:var(--bad)}
-nav{position:fixed;inset-inline:0;bottom:0;display:grid;grid-template-columns:repeat(4,1fr);background:#101a2c;border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
-nav button{background:none;color:var(--mut);font-size:11px;font-weight:600;display:flex;flex-direction:column;align-items:center;gap:3px;padding:7px 0}
-nav button.on{color:var(--acc)}
-nav svg{width:22px;height:22px}
-.empty{text-align:center;color:var(--mut);font-size:13px;padding:24px 10px;line-height:1.9}
-.fab{position:fixed;inset-inline-start:16px;bottom:calc(86px + env(safe-area-inset-bottom));width:54px;height:54px;border-radius:50%;background:var(--acc);color:#06142b;font-size:28px;font-weight:700;box-shadow:0 8px 24px rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;padding:0}
-dialog{border:0;background:var(--card);color:var(--txt);border-radius:16px;padding:16px;width:min(94vw,440px);max-height:88vh}
-dialog::backdrop{background:rgba(0,0,0,.6)}
-dialog h3{margin:0 0 6px;font-size:16px}
-.mt{margin-top:14px}
-.catline{display:flex;justify-content:space-between;font-size:13px;padding:7px 0;border-bottom:1px dashed var(--line)}
-.catline:last-child{border:0}
+:root{
+ --bg:#080E1B; --bg2:#0C1424; --card:#111B2E; --card2:#16223A; --line:#1F2E4A;
+ --txt:#EAF1FF; --mut:#8EA0C0; --dim:#64748B;
+ --pri:#4F8DF7; --ok:#34D399; --warn:#FBBF24; --bad:#F87171;
+ --r:18px; --sh:0 10px 30px rgba(0,0,0,.35);
+}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--txt);
+ font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;font-size:15px;line-height:1.55;
+ padding-bottom:calc(88px + env(safe-area-inset-bottom));
+ background-image:radial-gradient(1100px 420px at 85% -120px,rgba(79,141,247,.16),transparent 70%),
+                  radial-gradient(800px 360px at 10% -80px,rgba(52,211,153,.10),transparent 70%)}
+.num{font-variant-numeric:tabular-nums;letter-spacing:-.2px}
+.ic{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:0 0 auto}
+.ic.s{width:16px;height:16px}.ic.l{width:26px;height:26px}
+
+/* ===== header ===== */
+header{position:sticky;top:0;z-index:20;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;
+ background:linear-gradient(180deg,rgba(12,20,36,.96),rgba(8,14,27,.88));backdrop-filter:blur(14px);
+ border-bottom:1px solid var(--line)}
+.hwrap{display:flex;align-items:center;gap:12px}
+.badge{width:44px;height:44px;border-radius:14px;display:grid;place-items:center;flex:0 0 auto;
+ background:linear-gradient(145deg,#1B2A47,#131F36);border:1px solid var(--line);color:var(--ok)}
+.hname{font-size:16px;font-weight:800;line-height:1.2}
+.hodo{font-size:12.5px;color:var(--mut);display:flex;align-items:center;gap:5px;margin-top:2px}
+.chip{display:inline-flex;align-items:center;gap:6px;padding:8px 12px;border-radius:12px;font-size:12.5px;
+ font-weight:700;background:var(--card2);border:1px solid var(--line);color:var(--txt);cursor:pointer;
+ transition:transform .12s, background .2s}
+.chip:active{transform:scale(.95)}
+
+main{padding:16px 14px 6px;max-width:560px;margin:0 auto}
+
+/* ===== cards ===== */
+.card{background:linear-gradient(160deg,var(--card),#0E1728);border:1px solid var(--line);
+ border-radius:var(--r);padding:16px;margin-bottom:12px;box-shadow:var(--sh)}
+.ch{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+.ch h2{font-size:13px;margin:0;color:var(--mut);font-weight:700;letter-spacing:.2px}
+.hero{position:relative;overflow:hidden}
+.hero .lbl{font-size:12.5px;color:var(--mut);font-weight:700}
+.hero .val{font-size:34px;font-weight:800;margin:2px 0 0;letter-spacing:-1px}
+.hero .cur{font-size:16px;font-weight:700;color:var(--mut);margin-inline-start:6px}
+.hero .sub{font-size:12.5px;color:var(--dim);margin-top:4px}
+.hero .wm{position:absolute;inset-inline-end:-14px;top:-10px;opacity:.07;color:#fff}
+.hero .wm svg{width:120px;height:120px}
+.delta{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:800;padding:4px 9px;
+ border-radius:99px;margin-top:8px}
+.d-up{background:rgba(248,113,113,.14);color:var(--bad)}
+.d-dn{background:rgba(52,211,153,.14);color:var(--ok)}
+.d-flat{background:rgba(142,160,192,.14);color:var(--mut)}
+
+.tiles{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.tile{background:linear-gradient(160deg,var(--card),#0E1728);border:1px solid var(--line);
+ border-radius:16px;padding:13px;box-shadow:var(--sh)}
+.tile .tt{display:flex;align-items:center;gap:7px;font-size:11.5px;color:var(--mut);font-weight:700;margin-bottom:7px}
+.tile .tv{font-size:19px;font-weight:800;letter-spacing:-.4px}
+.tile .tu{font-size:11.5px;color:var(--dim);font-weight:600}
+
+/* ===== sparkline ===== */
+.spark{display:flex;align-items:flex-end;gap:7px;height:76px;margin-top:6px}
+.spark>div{flex:1;display:flex;flex-direction:column;align-items:center;gap:6px;height:100%;justify-content:flex-end;min-width:0}
+.sb{width:100%;max-width:30px;border-radius:7px 7px 3px 3px;background:linear-gradient(180deg,#4F8DF7,#2F6AD0);
+ min-height:4px;animation:grow .5s ease-out}
+.sb.now{background:linear-gradient(180deg,#34D399,#15A97C)}
+.sl{font-size:10px;color:var(--dim);font-weight:700}
+@keyframes grow{from{height:0 !important}}
+
+/* ===== donut ===== */
+.dn{display:flex;align-items:center;gap:16px}
+.dn svg{width:112px;height:112px;flex:0 0 auto;transform:rotate(-90deg)}
+.dn .mid{position:absolute;inset:0;display:grid;place-items:center;text-align:center}
+.dnw{position:relative;width:112px;height:112px}
+.dnw .mid b{display:block;font-size:15px;font-weight:800}
+.dnw .mid span{font-size:10px;color:var(--mut)}
+.lg{flex:1;min-width:0;display:flex;flex-direction:column;gap:7px}
+.lgr{display:flex;align-items:center;gap:8px;font-size:12.5px}
+.dot{width:9px;height:9px;border-radius:3px;flex:0 0 auto}
+.lgr .nm{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--mut);font-weight:600}
+.lgr .vl{font-weight:800;font-size:12px}
+
+/* ===== list rows ===== */
+.row{display:flex;align-items:center;gap:11px}
+.av{width:40px;height:40px;border-radius:13px;display:grid;place-items:center;flex:0 0 auto;
+ border:1px solid rgba(255,255,255,.07)}
+.title{font-weight:700;font-size:14.5px}
+.meta{font-size:11.5px;color:var(--mut);margin-top:2px}
+.amt{font-weight:800;font-size:14.5px;white-space:nowrap}
+.amt .c{font-size:10.5px;color:var(--dim);font-weight:700;margin-inline-start:3px}
+.ib{width:34px;font-family:inherit;height:34px;border-radius:11px;display:grid;place-items:center;background:var(--card2);
+ border:1px solid var(--line);color:var(--mut);cursor:pointer;transition:transform .12s}
+.ib:active{transform:scale(.9)}
+.ib.del{color:var(--bad)}
+.mhead{display:flex;align-items:center;justify-content:space-between;padding:4px 6px 8px;
+ font-size:12px;color:var(--mut);font-weight:700}
+.mhead b{color:var(--txt);font-size:13px}
+
+/* ===== maintenance ===== */
+.pill{font-size:10.5px;font-weight:800;padding:4px 9px;border-radius:99px;white-space:nowrap}
+.p-ok{background:rgba(52,211,153,.14);color:var(--ok)}
+.p-warn{background:rgba(251,191,36,.15);color:var(--warn)}
+.p-bad{background:rgba(248,113,113,.15);color:var(--bad)}
+.track{height:8px;background:#0A1322;border-radius:99px;overflow:hidden;margin-top:11px;
+ border:1px solid rgba(255,255,255,.04)}
+.track>i{display:block;height:100%;border-radius:99px;transition:width .6s cubic-bezier(.2,.8,.2,1)}
+.mrow{display:flex;gap:14px;font-size:11.5px;color:var(--mut);margin-top:9px;flex-wrap:wrap}
+.mrow span{display:flex;align-items:center;gap:5px}
+.acts{display:flex;gap:8px;margin-top:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;border:0;cursor:pointer;
+ font-family:inherit;font-size:14px;font-weight:800;border-radius:13px;padding:11px 14px;
+ background:linear-gradient(160deg,#5B96F9,#3C78E0);color:#061227;transition:transform .12s,filter .2s}
+.btn:active{transform:scale(.97)}
+.btn.g{background:linear-gradient(160deg,#3FDCA7,#16A97C);color:#042018}
+.btn.sec{background:var(--card2);color:var(--txt);border:1px solid var(--line)}
+.btn.dng{background:transparent;color:var(--bad);border:1px solid #43283C}
+.btn.w{flex:1}
+.btn.sm{padding:9px 12px;font-size:12.5px;border-radius:11px}
+
+/* ===== nav + fab ===== */
+nav{position:fixed;inset-inline:0;bottom:0;z-index:30;display:grid;grid-template-columns:repeat(4,1fr);
+ gap:2px;padding:7px 8px calc(7px + env(safe-area-inset-bottom));
+ background:linear-gradient(180deg,rgba(14,23,40,.93),rgba(8,14,27,.99));backdrop-filter:blur(14px);
+ border-top:1px solid var(--line)}
+nav button{background:none;border:0;cursor:pointer;font-family:inherit;color:var(--dim);font-size:10.5px;
+ font-weight:700;display:flex;flex-direction:column;align-items:center;gap:4px;padding:8px 0 6px;
+ border-radius:13px;transition:color .2s,background .2s}
+nav button.on{color:var(--pri);background:rgba(79,141,247,.10)}
+.fab{position:fixed;inset-inline-start:16px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:31;
+ width:56px;height:56px;border-radius:19px;border:0;cursor:pointer;color:#061227;
+ background:linear-gradient(145deg,#64A1FF,#3C78E0);box-shadow:0 12px 28px rgba(60,120,224,.42);
+ display:grid;place-items:center;transition:transform .14s}
+.fab:active{transform:scale(.92) rotate(90deg)}
+.fab .ic{width:26px;height:26px;stroke-width:2.6}
+
+/* ===== empty ===== */
+.empty{text-align:center;padding:48px 20px;color:var(--mut)}
+.empty svg{width:78px;height:78px;opacity:.3;margin-bottom:12px;stroke-width:1.4}
+.empty b{display:block;font-size:15px;color:var(--txt);margin-bottom:4px}
+.empty p{font-size:13px;margin:0}
+
+/* ===== sheet ===== */
+dialog{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100%;
+ inset:auto 0 0 0;margin:0}
+dialog::backdrop{background:rgba(3,7,15,.72);backdrop-filter:blur(3px)}
+.sheet{background:linear-gradient(180deg,#141F35,#0C1424);border:1px solid var(--line);border-bottom:0;
+ border-radius:24px 24px 0 0;padding:8px 16px calc(18px + env(safe-area-inset-bottom));
+ max-width:560px;margin:0 auto;max-height:90vh;overflow-y:auto;animation:up .26s cubic-bezier(.2,.9,.2,1)}
+@keyframes up{from{transform:translateY(100%)}}
+.grab{width:42px;height:4px;border-radius:99px;background:var(--line);margin:6px auto 14px}
+.sheet h3{margin:0 0 14px;font-size:17px;font-weight:800;display:flex;align-items:center;gap:9px}
+label{display:block;font-size:11.5px;color:var(--mut);font-weight:700;margin:12px 0 6px}
+input,textarea{width:100%;padding:13px 14px;border-radius:14px;border:1px solid var(--line);
+ background:#0A1322;color:var(--txt);font-size:16px;font-family:inherit;transition:border-color .2s}
+input:focus,textarea:focus{outline:0;border-color:var(--pri)}
+textarea{resize:vertical;font-size:15px}
+input[type=number]{appearance:textfield;-moz-appearance:textfield}
+input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.cats{display:flex;gap:8px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cc{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:6px;padding:9px 6px;width:72px;
+ border-radius:14px;background:var(--card2);border:1px solid var(--line);cursor:pointer;
+ font-size:10.5px;font-weight:700;color:var(--mut);transition:transform .12s}
+.cc:active{transform:scale(.94)}
+.cc.on{border-color:var(--pri);background:rgba(79,141,247,.14);color:var(--txt)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hint{font-size:11.5px;color:var(--dim);margin-top:8px;line-height:1.7}
+.sgroup{margin-bottom:12px}
+.srow{display:flex;align-items:center;gap:11px;padding:13px 0;border-bottom:1px solid var(--line)}
+.srow:last-child{border:0}
+.srow .sl2{flex:1;font-size:14px;font-weight:600}
+.srow .sv{font-size:13px;color:var(--mut);font-weight:700}
 </style>
 </head>
 <body>
 <header>
-  <div class="hrow">
-    <div>
-      <h1 id="vname">سيارتي</h1>
-      <div class="odo" id="vodo"></div>
+  <div class="hwrap">
+    <div class="badge" id="hbadge"></div>
+    <div style="flex:1;min-width:0">
+      <div class="hname" id="vname">سيارتي</div>
+      <div class="hodo" id="vodo"></div>
     </div>
-    <button class="sec sm" onclick="askOdo()">تحديث العدّاد</button>
+    <button class="chip" onclick="askOdo()" id="odoBtn"></button>
   </div>
 </header>
 <main id="view"></main>
-<button class="fab" id="fab" onclick="fabAction()">+</button>
-<nav>
-  <button id="t-home" class="on" onclick="go('home')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/></svg>الرئيسية</button>
-  <button id="t-exp" onclick="go('exp')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7h18v12H3zM3 11h18M7 15h4"/></svg>المصاريف</button>
-  <button id="t-mnt" onclick="go('mnt')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg>الصيانة</button>
-  <button id="t-set" onclick="go('set')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 6h16M4 12h16M4 18h16"/></svg>إعدادات</button>
-</nav>
-
-<dialog id="dlg"><div id="dlgBody"></div></dialog>
+<button class="fab" id="fab" onclick="fabAction()" aria-label="إضافة"></button>
+<nav id="nav"></nav>
+<dialog id="dlg"><div class="sheet" id="dlgBody"></div></dialog>
 
 <script>
+/* ========== الأيقونات (SVG مضمّن، بلا أي اتصال بالشبكة) ========== */
+const I = {
+ car:'<path d="M3 13h18M6 13l2.2-6.2A2 2 0 0 1 10.1 5.5h3.8a2 2 0 0 1 1.9 1.3L18 13M3 13v4.5h2M21 13v4.5h-2M5 17.5h14"/><circle cx="7.5" cy="17.5" r="1.9"/><circle cx="16.5" cy="17.5" r="1.9"/>',
+ fuel:'<path d="M4.5 20.5V5A1.5 1.5 0 0 1 6 3.5h5.5A1.5 1.5 0 0 1 13 5v15.5M3 20.5h11.5M7 8.5h3.5"/><path d="M13 9.5h3.2a1.5 1.5 0 0 1 1.5 1.5v5.5a1.6 1.6 0 0 0 3.2 0v-6l-2.4-2.4"/>',
+ oil:'<path d="M12 3.4c3.3 4 5.1 6.1 5.1 8.6a5.1 5.1 0 0 1-10.2 0c0-2.5 1.8-4.6 5.1-8.6z"/><path d="M9.4 13.4a2.6 2.6 0 0 0 2.6 2.6"/>',
+ filter:'<path d="M4 5h16l-6 7v6l-4 2v-8z"/>',
+ parts:'<path d="M14.5 6.5l3 3-8 8-3 .9.9-3zM17 4l3 3"/><path d="M4 11a4 4 0 0 1 4-4"/>',
+ wrench:'<path d="M15.2 4.8a4.2 4.2 0 0 0-5.6 5.6L4 16v4h4l5.6-5.6a4.2 4.2 0 0 0 5.6-5.6l-2.6 2.6-2.4-2.4z"/>',
+ tire:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="3.2"/><path d="M12 3.5v5M12 15.5v5M3.5 12h5M15.5 12h5"/>',
+ shield:'<path d="M12 3l7 2.5v6c0 4.1-2.9 7.6-7 9.5-4.1-1.9-7-5.4-7-9.5v-6z"/><path d="M9.2 12.2l2 2 3.6-3.8"/>',
+ wash:'<path d="M7 14a5 5 0 0 1 10 0"/><path d="M5 18h14"/><path d="M12 4v3M7.5 6l1.5 2M16.5 6L15 8"/>',
+ dots:'<circle cx="6" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="18" cy="12" r="1.6"/>',
+ brake:'<circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><path d="M12 3.5v4M20.5 12h-4M12 20.5v-4M3.5 12h4"/>',
+ belt:'<path d="M8 6a5 5 0 0 0 0 12h8a5 5 0 0 0 0-12z"/><circle cx="8.5" cy="12" r="2"/><circle cx="15.5" cy="12" r="2"/>',
+ spark:'<path d="M10 3h4v4h-4zM11 7v4M13 7v4M10.5 11h3l-.6 6h-1.8z"/><path d="M12 17v4"/>',
+ coolant:'<path d="M12 3v9.5M12 12.5a4 4 0 1 0 0 8 4 4 0 0 0 0-8z"/><path d="M9.5 3h5M9 7h3M9 10h3"/>',
+ home:'<path d="M3.5 11.2L12 4l8.5 7.2V20a1 1 0 0 1-1 1h-4.8v-5.6H9.3V21H4.5a1 1 0 0 1-1-1z"/>',
+ wallet:'<rect x="3" y="6" width="18" height="13" rx="3"/><path d="M3 10h18M16.5 14.5h1.5"/>',
+ cog:'<circle cx="12" cy="12" r="3"/><path d="M12 2.5v2.2M12 19.3v2.2M4.2 7.2l1.9 1.1M17.9 15.7l1.9 1.1M4.2 16.8l1.9-1.1M17.9 8.3l1.9-1.1"/>',
+ plus:'<path d="M12 5.5v13M5.5 12h13"/>',
+ edit:'<path d="M15.3 4.7l4 4L8.6 19.4l-4.3 1.3 1.3-4.3z"/>',
+ trash:'<path d="M4.5 7h15M9.5 7V4.8h5V7M6.5 7l1 12.2a1.6 1.6 0 0 0 1.6 1.5h5.8a1.6 1.6 0 0 0 1.6-1.5L18.5 7"/>',
+ gauge:'<path d="M20.5 16a9 9 0 1 0-17 0"/><path d="M12 12l4-3.2"/><circle cx="12" cy="12" r="1.5"/>',
+ road:'<path d="M7 3.5L4 20.5M17 3.5l3 17M12 4v2.5M12 10.5V13M12 17v2.5"/>',
+ cal:'<rect x="3.5" y="5.5" width="17" height="15" rx="3"/><path d="M3.5 10h17M8.5 3.5v4M15.5 3.5v4"/>',
+ chart:'<path d="M4 20V10M10 20V5M16 20v-7M22 20H2"/>',
+ check:'<path d="M5 12.5l4.5 4.5L19 7.5"/>',
+ clock:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
+ box:'<path d="M12 3l8 4.2v9.6L12 21l-8-4.2V7.2z"/><path d="M4 7.2l8 4.3 8-4.3M12 11.5V21"/>'
+};
+function ic(n, cls){ return `<svg viewBox="0 0 24 24" class="ic ${cls||''}" aria-hidden="true">${I[n]||I.dots}</svg>`; }
+
+/* ========== الأنواع والألوان ========== */
+const CATS = [
+ {n:'وقود',i:'fuel',c:'#F59E0B'}, {n:'زيت محرك',i:'oil',c:'#34D399'},
+ {n:'فلاتر',i:'filter',c:'#60A5FA'}, {n:'قطع غيار',i:'parts',c:'#A78BFA'},
+ {n:'صيانة وأجور',i:'wrench',c:'#F472B6'}, {n:'إطارات',i:'tire',c:'#22D3EE'},
+ {n:'تأمين وأوراق',i:'shield',c:'#FBBF24'}, {n:'غسيل',i:'wash',c:'#38BDF8'},
+ {n:'أخرى',i:'dots',c:'#94A3B8'}
+];
+const catMeta = n => CATS.find(c => c.n === n) || {n, i:'dots', c:'#94A3B8'};
+function mntIcon(name){
+  if(/زيت/.test(name)) return 'oil';
+  if(/فلتر/.test(name)) return 'filter';
+  if(/فرامل|فحمات|بريك/.test(name)) return 'brake';
+  if(/إطار|اطار|دوران|كفر/.test(name)) return 'tire';
+  if(/سير|تيمنك/.test(name)) return 'belt';
+  if(/بوجي|شمعات/.test(name)) return 'spark';
+  if(/تبريد|ماء|راديتر/.test(name)) return 'coolant';
+  return 'wrench';
+}
+
 // --- helpers-start (pure, tested)
 function addMonths(iso, m){
   const [y, mo, d] = iso.split('-').map(Number);
@@ -91,7 +260,6 @@ function addMonths(iso, m){
 function daysBetween(a, b){
   return Math.round((new Date(b+'T00:00:00') - new Date(a+'T00:00:00')) / 86400000);
 }
-// progress 0..1 and remaining, by whichever interval (km / months) is closer to due
 function dueInfo(item, odo, today){
   let pKm = null, remKm = null, pDay = null, remDay = null, nextDate = null;
   if (item.km > 0){ remKm = (item.lastKm + item.km) - odo; pKm = 1 - remKm / item.km; }
@@ -107,142 +275,254 @@ function dueInfo(item, odo, today){
 }
 // --- helpers-end
 
-const CATS = ['وقود','زيت محرك','فلاتر','قطع غيار','صيانة وأجور','إطارات','تأمين وأوراق','غسيل','أخرى'];
 const DEFAULT_MNT = [
   ['زيت المحرك + فلتر الزيت',5000,6],['فلتر الهواء',10000,12],['فلتر البنزين',20000,24],
   ['فلتر المكيف',15000,12],['البوجيهات (شمعات)',30000,0],['فحمات الفرامل الأمامية',25000,0],
   ['سائل التبريد',40000,24],['زيت غير السرعة (الجير)',40000,0],['سير التيمنك',80000,0],
   ['دوران الإطارات',10000,0]
 ];
-const K='carcare_v2';
-let S = load();
-let tab='home';
+const K='carcare_v2';           // نفس المفتاح القديم حتى لا تضيع بيانات المستخدم
+let S = load(), tab='home';
 
 function load(){
   try{ const r=JSON.parse(localStorage.getItem(K)); if(r&&r.v) return r; }catch(e){}
   const t=today();
-  return {v:{name:'سيارتي',odo:0,startOdo:0,cur:'ل.س'},
-    exp:[],
+  return {v:{name:'سيارتي',odo:0,startOdo:0,cur:'ل.س'}, exp:[],
     mnt:DEFAULT_MNT.map(([name,km,mo],i)=>({id:'m'+i,name,km,mo,lastKm:0,lastDate:t}))};
 }
-function save(){ localStorage.setItem(K,JSON.stringify(S)); }
+function save(){ try{ localStorage.setItem(K,JSON.stringify(S)); }catch(e){ alert('تعذّر الحفظ — الذاكرة ممتلئة'); } }
 function today(){ const d=new Date(); return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,10); }
-function nf(n){ return Math.round(n).toLocaleString('en-US'); }
-function money(n){ return nf(n)+' '+S.v.cur; }
+function nf(x){ return Math.round(x).toLocaleString('en-US'); }
+function money(x){ return `<span class="num">${nf(x)}</span><span class="c">${S.v.cur}</span>`; }
 function esc(s){ return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])); }
 function uid(){ return Date.now().toString(36)+Math.random().toString(36).slice(2,6); }
+const MONTHS=['كانون2','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين1','تشرين2','كانون1'];
+function monthLabel(key){ const [y,m]=key.split('-'); return MONTHS[+m-1]+' '+y.slice(2); }
 
+/* ========== الهيكل ========== */
+const TABS=[['home','الرئيسية','home'],['exp','المصاريف','wallet'],['mnt','الصيانة','wrench'],['set','إعدادات','cog']];
 function go(t){ tab=t; render(); }
+function fabAction(){ tab==='mnt' ? editMnt() : editExp(); }
 function render(){
-  document.getElementById('vname').textContent=S.v.name||'سيارتي';
-  document.getElementById('vodo').textContent='العدّاد: '+nf(S.v.odo)+' كم';
-  ['home','exp','mnt','set'].forEach(t=>document.getElementById('t-'+t).className = t===tab?'on':'');
-  document.getElementById('fab').style.display = (tab==='exp'||tab==='mnt'||tab==='home')?'flex':'none';
+  document.getElementById('hbadge').innerHTML = ic('car','l');
+  document.getElementById('vname').textContent = S.v.name||'سيارتي';
+  document.getElementById('vodo').innerHTML = ic('gauge','s')+`<span class="num">${nf(S.v.odo)}</span> كم`;
+  document.getElementById('odoBtn').innerHTML = ic('edit','s')+'تحديث';
+  document.getElementById('nav').innerHTML = TABS.map(([id,lbl,icn])=>
+    `<button class="${tab===id?'on':''}" onclick="go('${id}')">${ic(icn)}${lbl}</button>`).join('');
+  document.getElementById('fab').innerHTML = ic('plus');
+  document.getElementById('fab').style.display = tab==='set' ? 'none' : 'grid';
   document.getElementById('view').innerHTML = ({home:vHome,exp:vExp,mnt:vMnt,set:vSet})[tab]();
+  if(tab==='home'||tab==='mnt') requestAnimationFrame(()=>
+    document.querySelectorAll('.track>i[data-w]').forEach(e=>e.style.width=e.dataset.w+'%'));
   window.scrollTo(0,0);
 }
-function fabAction(){ tab==='mnt' ? editMnt() : editExp(); }
+function empty(icn,t,s){ return `<div class="empty">${ic(icn)}<b>${t}</b><p>${s}</p></div>`; }
 
-/* ---------- الرئيسية ---------- */
+/* ========== الرئيسية ========== */
+function donut(parts,total){
+  const R=44,C=2*Math.PI*R; let off=0;
+  const segs=parts.map(p=>{
+    const len=total>0?(p.v/total)*C:0;
+    const s=`<circle cx="56" cy="56" r="${R}" fill="none" stroke="${p.c}" stroke-width="15"
+      stroke-dasharray="${len.toFixed(2)} ${(C-len).toFixed(2)}" stroke-dashoffset="${(-off).toFixed(2)}"
+      stroke-linecap="butt"/>`;
+    off+=len; return s;
+  }).join('');
+  return `<div class="dnw"><svg viewBox="0 0 112 112">
+    <circle cx="56" cy="56" r="${R}" fill="none" stroke="#0A1322" stroke-width="15"/>${segs}</svg>
+    <div class="mid"><div><b class="num">${nf(total)}</b><span>${esc(S.v.cur)}</span></div></div></div>`;
+}
 function vHome(){
   const m=today().slice(0,7);
   const tot=S.exp.reduce((a,e)=>a+e.amt,0);
   const mon=S.exp.filter(e=>e.date.slice(0,7)===m).reduce((a,e)=>a+e.amt,0);
+  const prevKey=addMonths(m+'-01',-1).slice(0,7);
+  const prev=S.exp.filter(e=>e.date.slice(0,7)===prevKey).reduce((a,e)=>a+e.amt,0);
   const km=Math.max(0,S.v.odo-(S.v.startOdo||0));
   const perKm=km>0?tot/km:0;
   const fuel=S.exp.filter(e=>e.cat==='وقود').reduce((a,e)=>a+e.amt,0);
-  const due=S.mnt.map(i=>({i,d:dueInfo(i,S.v.odo,today())})).sort((a,b)=>b.d.p-a.d.p).slice(0,3);
-  const cats={};
-  S.exp.filter(e=>e.date.slice(0,7)===m).forEach(e=>cats[e.cat]=(cats[e.cat]||0)+e.amt);
-  const catRows=Object.entries(cats).sort((a,b)=>b[1]-a[1])
-    .map(([c,v])=>`<div class="catline"><span>${esc(c)}</span><b>${money(v)}</b></div>`).join('');
+
+  // آخر 6 أشهر
+  const keys=[]; for(let i=5;i>=0;i--) keys.push(addMonths(m+'-01',-i).slice(0,7));
+  const vals=keys.map(k=>S.exp.filter(e=>e.date.slice(0,7)===k).reduce((a,e)=>a+e.amt,0));
+  const mx=Math.max(...vals,1);
+  const spark=`<div class="spark">${keys.map((k,i)=>`<div>
+      <div class="sb ${i===5?'now':''}" style="height:${Math.max(4,vals[i]/mx*58)}px"></div>
+      <div class="sl">${k.slice(5)}/${k.slice(2,4)}</div></div>`).join('')}</div>`;
+
+  let delta='';
+  if(prev>0){
+    const pc=Math.round((mon-prev)/prev*100);
+    const cls=pc>2?'d-up':pc<-2?'d-dn':'d-flat';
+    delta=`<span class="delta ${cls}">${pc>0?'▲':pc<0?'▼':'■'} ${Math.abs(pc)}% عن ${monthLabel(prevKey)}</span>`;
+  }
+
+  const cats=Object.entries(S.exp.filter(e=>e.date.slice(0,7)===m)
+      .reduce((o,e)=>(o[e.cat]=(o[e.cat]||0)+e.amt,o),{}))
+    .sort((a,b)=>b[1]-a[1]).map(([n,v])=>({n,v,c:catMeta(n).c}));
+
+  const due=S.mnt.map(i=>({i,d:dueInfo(i,S.v.odo,today())}))
+    .sort((a,b)=>b.d.p-a.d.p).slice(0,3);
+  const alerts=S.mnt.filter(i=>dueInfo(i,S.v.odo,today()).state!=='ok').length;
+
   return `
-  <div class="card"><h2>مصروف هذا الشهر</h2><div class="big">${money(mon)}</div>
-    <div class="sub">الإجمالي الكلي: ${money(tot)}</div></div>
-  <div class="grid2">
-    <div class="stat"><div class="l">التكلفة لكل كم</div><div class="v">${perKm?money(perKm):'—'}</div></div>
-    <div class="stat"><div class="l">مسافة مقطوعة</div><div class="v">${nf(km)} كم</div></div>
-    <div class="stat"><div class="l">إجمالي الوقود</div><div class="v">${money(fuel)}</div></div>
-    <div class="stat"><div class="l">عدد العمليات</div><div class="v">${S.exp.length}</div></div>
+  <div class="card hero">
+    <div class="wm">${ic('car')}</div>
+    <div class="lbl">مصروف ${monthLabel(m)}</div>
+    <div class="val num">${nf(mon)}<span class="cur">${esc(S.v.cur)}</span></div>
+    <div class="sub">الإجمالي الكلي ${nf(tot)} ${esc(S.v.cur)} • ${S.exp.length} عملية</div>
+    ${delta}
+    ${spark}
   </div>
-  <div class="card"><h2>أقرب صيانة مستحقة</h2>${due.map(x=>mntRow(x.i,x.d,true)).join('')||'<div class="empty">لا عناصر</div>'}</div>
-  ${catRows?`<div class="card"><h2>توزيع مصاريف هذا الشهر</h2>${catRows}</div>`:''}`;
+
+  <div class="tiles">
+    <div class="tile"><div class="tt">${ic('chart','s')}التكلفة لكل كم</div>
+      <div class="tv num">${perKm?nf(perKm):'—'}</div><div class="tu">${esc(S.v.cur)} / كم</div></div>
+    <div class="tile"><div class="tt">${ic('road','s')}مسافة مقطوعة</div>
+      <div class="tv num">${nf(km)}</div><div class="tu">كم منذ البداية</div></div>
+    <div class="tile"><div class="tt">${ic('fuel','s')}إجمالي الوقود</div>
+      <div class="tv num">${nf(fuel)}</div><div class="tu">${tot>0?Math.round(fuel/tot*100):0}% من المصروف</div></div>
+    <div class="tile"><div class="tt">${ic('wrench','s')}تحتاج انتباه</div>
+      <div class="tv num" style="color:${alerts?'var(--warn)':'var(--ok)'}">${alerts}</div>
+      <div class="tu">${alerts?'عنصر صيانة':'كل شيء سليم'}</div></div>
+  </div>
+
+  ${cats.length?`<div class="card"><div class="ch"><h2>توزيع مصاريف ${monthLabel(m)}</h2></div>
+    <div class="dn">${donut(cats,mon)}
+      <div class="lg">${cats.slice(0,5).map(c=>`<div class="lgr">
+        <span class="dot" style="background:${c.c}"></span>
+        <span class="nm">${esc(c.n)}</span>
+        <span class="vl num">${Math.round(c.v/mon*100)}%</span></div>`).join('')}</div></div></div>`:''}
+
+  <div class="card"><div class="ch"><h2>أقرب صيانة مستحقة</h2>
+    <button class="chip" onclick="go('mnt')">الكل</button></div>
+    ${due.length?due.map(x=>mntBody(x.i,x.d,true)).join('<div style="height:14px"></div>')
+      :'<div class="hint">لا عناصر صيانة بعد</div>'}</div>
+
+  ${S.exp.length?`<div class="card"><div class="ch"><h2>آخر العمليات</h2>
+    <button class="chip" onclick="go('exp')">الكل</button></div>
+    ${[...S.exp].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,4).map(e=>{
+      const c=catMeta(e.cat);
+      return `<div class="row" style="padding:7px 0">
+        <div class="av" style="background:${c.c}22;color:${c.c}">${ic(c.i)}</div>
+        <div style="flex:1;min-width:0"><div class="title">${esc(e.cat)}</div>
+          <div class="meta">${e.date}${e.note?' • '+esc(e.note):''}</div></div>
+        <div class="amt">${money(e.amt)}</div></div>`}).join('')}</div>`:''}
+  <div style="height:8px"></div>`;
 }
 
-/* ---------- المصاريف ---------- */
+/* ========== المصاريف ========== */
 function vExp(){
+  if(!S.exp.length) return empty('wallet','لا مصاريف بعد','اضغط زر + لتسجيل أول مصروف للسيارة');
   const list=[...S.exp].sort((a,b)=>b.date.localeCompare(a.date)||b.id.localeCompare(a.id));
-  if(!list.length) return `<div class="empty">لا مصاريف بعد.<br>اضغط زر + لإضافة أول مصروف.</div>`;
   let out='',lastM='';
   list.forEach(e=>{
-    if(e.date.slice(0,7)!==lastM){
-      lastM=e.date.slice(0,7);
-      const t=S.exp.filter(x=>x.date.slice(0,7)===lastM).reduce((a,x)=>a+x.amt,0);
-      out+=`<div class="card" style="padding:10px 14px;margin-bottom:8px"><div class="catline" style="border:0"><span>${lastM}</span><b>${money(t)}</b></div></div>`;
+    const mk=e.date.slice(0,7);
+    if(mk!==lastM){
+      lastM=mk;
+      const t=S.exp.filter(x=>x.date.slice(0,7)===mk).reduce((a,x)=>a+x.amt,0);
+      out+=`<div class="mhead"><span>${monthLabel(mk)}</span><b class="num">${nf(t)} ${esc(S.v.cur)}</b></div>`;
     }
-    out+=`<div class="item"><div class="top">
-      <div><div class="name">${esc(e.cat)}</div>
-      <div class="sub">${e.date}${e.odo?' • '+nf(e.odo)+' كم':''}${e.note?'<br>'+esc(e.note):''}</div></div>
-      <div style="text-align:left"><div class="amt">${money(e.amt)}</div>
-      <div class="row mt" style="gap:6px"><button class="sec sm" onclick="editExp('${e.id}')">تعديل</button>
-      <button class="danger sm" onclick="delExp('${e.id}')">حذف</button></div></div>
-    </div></div>`;
+    const c=catMeta(e.cat);
+    out+=`<div class="card" style="padding:13px"><div class="row">
+      <div class="av" style="background:${c.c}22;color:${c.c}">${ic(c.i)}</div>
+      <div style="flex:1;min-width:0">
+        <div class="title">${esc(e.cat)}</div>
+        <div class="meta">${e.date}${e.odo?' • '+nf(e.odo)+' كم':''}${e.note?'<br>'+esc(e.note):''}</div>
+      </div>
+      <div style="text-align:center"><div class="amt">${money(e.amt)}</div>
+        <div style="display:flex;gap:7px;margin-top:9px">
+          <button class="ib" aria-label="تعديل" onclick="editExp('${e.id}')">${ic('edit','s')}</button>
+          <button class="ib del" aria-label="حذف" onclick="delExp('${e.id}')">${ic('trash','s')}</button></div>
+      </div></div></div>`;
   });
-  return out;
+  return out+'<div style="height:8px"></div>';
 }
-function editExp(id,preset){
-  const e=S.exp.find(x=>x.id===id)||Object.assign({date:today(),cat:'وقود',amt:'',odo:S.v.odo,note:''},preset||{});
-  openDlg(`<h3>${id?'تعديل مصروف':'مصروف جديد'}</h3>
-   <label>النوع</label><select id="f-cat">${CATS.map(c=>`<option ${c===e.cat?'selected':''}>${c}</option>`).join('')}</select>
-   <label>المبلغ (${S.v.cur})</label><input id="f-amt" type="number" inputmode="decimal" value="${e.amt}">
+function editExp(id){
+  const e=S.exp.find(x=>x.id===id)||{date:today(),cat:'وقود',amt:'',odo:S.v.odo,note:''};
+  openDlg(`<h3>${ic('wallet')}${id?'تعديل مصروف':'مصروف جديد'}</h3>
+   <label>النوع</label>
+   <div class="cats" id="catbox">${CATS.map(c=>`<div class="cc ${c.n===e.cat?'on':''}" data-c="${c.n}"
+      onclick="pickCat(this)" style="${c.n===e.cat?'border-color:'+c.c:''}">
+      <span style="color:${c.c}">${ic(c.i)}</span>${c.n}</div>`).join('')}</div>
+   <div class="two">
+     <div><label>المبلغ (${esc(S.v.cur)})</label>
+       <input id="f-amt" type="number" inputmode="decimal" value="${e.amt}" placeholder="0"></div>
+     <div><label>العدّاد (كم)</label>
+       <input id="f-odo" type="number" inputmode="numeric" value="${e.odo||''}"></div>
+   </div>
    <label>التاريخ</label><input id="f-date" type="date" value="${e.date}">
-   <label>قراءة العدّاد (كم)</label><input id="f-odo" type="number" inputmode="numeric" value="${e.odo||''}">
-   <label>ملاحظة</label><input id="f-note" value="${esc(e.note||'')}">
-   <div class="row mt"><button onclick="saveExp('${id||''}')">حفظ</button><button class="sec" onclick="dlg.close()">إلغاء</button></div>`);
+   <label>ملاحظة</label><input id="f-note" value="${esc(e.note||'')}" placeholder="اختياري">
+   <div class="acts"><button class="btn w" onclick="saveExp('${id||''}')">${ic('check')}حفظ</button>
+     <button class="btn sec" onclick="dlg.close()">إلغاء</button></div>`);
+  setTimeout(()=>document.getElementById('f-amt').focus(),250);
+}
+let pickedCat=null;
+function pickCat(el){
+  document.querySelectorAll('#catbox .cc').forEach(x=>{x.classList.remove('on');x.style.borderColor='';});
+  el.classList.add('on'); el.style.borderColor=catMeta(el.dataset.c).c; pickedCat=el.dataset.c;
 }
 function saveExp(id){
   const amt=parseFloat(document.getElementById('f-amt').value);
-  if(!(amt>=0)||isNaN(amt)) return alert('أدخل المبلغ');
-  const o={id:id||uid(),cat:document.getElementById('f-cat').value,amt,
-    date:document.getElementById('f-date').value||today(),
+  if(!(amt>0)) return alert('أدخل المبلغ');
+  const cat=pickedCat||document.querySelector('#catbox .cc.on')?.dataset.c||'أخرى';
+  const o={id:id||uid(),cat,amt,date:document.getElementById('f-date').value||today(),
     odo:parseInt(document.getElementById('f-odo').value)||0,
     note:document.getElementById('f-note').value.trim()};
   id ? S.exp[S.exp.findIndex(x=>x.id===id)]=o : S.exp.push(o);
   if(o.odo>S.v.odo) S.v.odo=o.odo;
-  save(); dlg.close(); render();
+  pickedCat=null; save(); dlg.close(); render();
 }
 function delExp(id){ if(confirm('حذف هذا المصروف؟')){ S.exp=S.exp.filter(x=>x.id!==id); save(); render(); } }
 
-/* ---------- الصيانة ---------- */
-function vMnt(){
-  const rows=S.mnt.map(i=>({i,d:dueInfo(i,S.v.odo,today())})).sort((a,b)=>b.d.p-a.d.p);
-  if(!rows.length) return `<div class="empty">لا عناصر صيانة.<br>اضغط + لإضافة عنصر.</div>`;
-  return rows.map(x=>mntRow(x.i,x.d)).join('');
-}
-function mntRow(i,d,compact){
+/* ========== الصيانة ========== */
+function mntBody(i,d,compact){
   const col=d.state==='bad'?'var(--bad)':d.state==='warn'?'var(--warn)':'var(--ok)';
+  const raw=d.state==='bad'?'#F87171':d.state==='warn'?'#FBBF24':'#34D399';
   const txt=d.state==='bad'?'مستحقة الآن':d.state==='warn'?'قريباً':'سليم';
-  let s=[];
-  if(d.remKm!==null) s.push(d.remKm>0?`باقي ${nf(d.remKm)} كم`:`متأخر ${nf(-d.remKm)} كم`);
-  if(d.remDay!==null) s.push(d.remDay>0?`باقي ${d.remDay} يوم`:`متأخر ${-d.remDay} يوم`);
-  return `<div class="item"><div class="top">
-    <div><div class="name">${esc(i.name)}</div>
-      <div class="sub">${s.join(' • ')}<br>كل ${i.km?nf(i.km)+' كم':''}${i.km&&i.mo?' أو ':''}${i.mo?i.mo+' شهر':''} • آخر مرة: ${nf(i.lastKm)} كم (${i.lastDate||'—'})</div></div>
-    <span class="tag t-${d.state}">${txt}</span></div>
-    <div class="bar"><i style="width:${(d.p*100).toFixed(0)}%;background:${col}"></i></div>
-    ${compact?'':`<div class="row mt"><button class="sm" onclick="doneMnt('${i.id}')">تمت الصيانة</button>
-    <button class="sec sm" onclick="editMnt('${i.id}')">تعديل</button>
-    <button class="danger sm" onclick="delMnt('${i.id}')">حذف</button></div>`}</div>`;
+  const icn=mntIcon(i.name);
+  const parts=[];
+  if(d.remKm!==null) parts.push(`<span>${ic('road','s')}${d.remKm>0?'باقي '+nf(d.remKm)+' كم':d.remKm===0?'حان الآن':'متأخر '+nf(-d.remKm)+' كم'}</span>`);
+  if(d.remDay!==null) parts.push(`<span>${ic('clock','s')}${d.remDay>0?'باقي '+d.remDay+' يوم':d.remDay===0?'تستحق اليوم':'متأخر '+(-d.remDay)+' يوم'}</span>`);
+  return `<div>
+    <div class="row">
+      <div class="av" style="background:${raw}1f;color:${raw}">${ic(icn)}</div>
+      <div style="flex:1;min-width:0"><div class="title">${esc(i.name)}</div>
+        <div class="meta">كل ${i.km?nf(i.km)+' كم':''}${i.km&&i.mo?' أو ':''}${i.mo?i.mo+' شهر':''} • آخر: ${nf(i.lastKm)}</div></div>
+      <span class="pill p-${d.state}">${txt}</span>
+    </div>
+    <div class="track"><i data-w="${(d.p*100).toFixed(0)}" style="width:0;background:linear-gradient(90deg,${raw}99,${raw})"></i></div>
+    <div class="mrow">${parts.join('')}</div>
+    ${compact?'':`<div class="acts">
+      <button class="btn g w" onclick="doneMnt('${i.id}')">${ic('check')}تمت الصيانة</button>
+      <button class="ib" aria-label="تعديل" onclick="editMnt('${i.id}')">${ic('edit','s')}</button>
+      <button class="ib del" aria-label="حذف" onclick="delMnt('${i.id}')">${ic('trash','s')}</button></div>`}
+  </div>`;
+}
+function vMnt(){
+  if(!S.mnt.length) return empty('wrench','لا عناصر صيانة','اضغط + لإضافة عنصر مثل زيت المحرك');
+  const rows=S.mnt.map(i=>({i,d:dueInfo(i,S.v.odo,today())})).sort((a,b)=>b.d.p-a.d.p);
+  const bad=rows.filter(r=>r.d.state==='bad').length, warn=rows.filter(r=>r.d.state==='warn').length;
+  const head=`<div class="mhead"><span>${rows.length} عنصر متابعة</span>
+    <b>${bad?`<span class="pill p-bad">${bad} مستحق</span> `:''}${warn?`<span class="pill p-warn">${warn} قريباً</span>`:''}
+    ${!bad&&!warn?'<span class="pill p-ok">كل شيء سليم</span>':''}</b></div>`;
+  return head+rows.map(x=>`<div class="card">${mntBody(x.i,x.d)}</div>`).join('')+'<div style="height:8px"></div>';
 }
 function editMnt(id){
   const i=S.mnt.find(x=>x.id===id)||{name:'',km:5000,mo:0,lastKm:S.v.odo,lastDate:today()};
-  openDlg(`<h3>${id?'تعديل عنصر':'عنصر صيانة جديد'}</h3>
-   <label>الاسم</label><input id="g-name" value="${esc(i.name)}">
-   <label>كل كم (كيلومتر) — 0 للتجاهل</label><input id="g-km" type="number" inputmode="numeric" value="${i.km}">
-   <label>أو كل (شهر) — 0 للتجاهل</label><input id="g-mo" type="number" inputmode="numeric" value="${i.mo}">
-   <label>عدّاد آخر صيانة</label><input id="g-lk" type="number" inputmode="numeric" value="${i.lastKm}">
-   <label>تاريخ آخر صيانة</label><input id="g-ld" type="date" value="${i.lastDate||today()}">
-   <div class="row mt"><button onclick="saveMnt('${id||''}')">حفظ</button><button class="sec" onclick="dlg.close()">إلغاء</button></div>`);
+  openDlg(`<h3>${ic('wrench')}${id?'تعديل عنصر':'عنصر صيانة جديد'}</h3>
+   <label>الاسم</label><input id="g-name" value="${esc(i.name)}" placeholder="مثال: فلتر الهواء">
+   <div class="two">
+     <div><label>كل كم (0 للتجاهل)</label><input id="g-km" type="number" inputmode="numeric" value="${i.km}"></div>
+     <div><label>أو كل شهر (0 للتجاهل)</label><input id="g-mo" type="number" inputmode="numeric" value="${i.mo}"></div>
+   </div>
+   <div class="two">
+     <div><label>عدّاد آخر صيانة</label><input id="g-lk" type="number" inputmode="numeric" value="${i.lastKm}"></div>
+     <div><label>تاريخ آخر صيانة</label><input id="g-ld" type="date" value="${i.lastDate||today()}"></div>
+   </div>
+   <div class="acts"><button class="btn w" onclick="saveMnt('${id||''}')">${ic('check')}حفظ</button>
+     <button class="btn sec" onclick="dlg.close()">إلغاء</button></div>`);
 }
 function saveMnt(id){
   const name=document.getElementById('g-name').value.trim();
@@ -258,11 +538,15 @@ function saveMnt(id){
 function delMnt(id){ if(confirm('حذف هذا العنصر؟')){ S.mnt=S.mnt.filter(x=>x.id!==id); save(); render(); } }
 function doneMnt(id){
   const i=S.mnt.find(x=>x.id===id);
-  openDlg(`<h3>تمت صيانة: ${esc(i.name)}</h3>
-   <label>قراءة العدّاد الآن (كم)</label><input id="d-odo" type="number" inputmode="numeric" value="${S.v.odo}">
-   <label>التاريخ</label><input id="d-date" type="date" value="${today()}">
-   <label>التكلفة (${S.v.cur}) — اتركها فارغة إن لم ترغب بتسجيل مصروف</label><input id="d-amt" type="number" inputmode="decimal">
-   <div class="row mt"><button onclick="confirmDone('${id}')">تأكيد</button><button class="sec" onclick="dlg.close()">إلغاء</button></div>`);
+  openDlg(`<h3>${ic('check')}تمت صيانة: ${esc(i.name)}</h3>
+   <div class="two">
+     <div><label>العدّاد الآن (كم)</label><input id="d-odo" type="number" inputmode="numeric" value="${S.v.odo}"></div>
+     <div><label>التاريخ</label><input id="d-date" type="date" value="${today()}"></div>
+   </div>
+   <label>التكلفة (${esc(S.v.cur)})</label><input id="d-amt" type="number" inputmode="decimal" placeholder="اختياري">
+   <div class="hint">إن أدخلت التكلفة ستُسجَّل تلقائياً كمصروف، ويُصفَّر عدّاد هذا العنصر من جديد.</div>
+   <div class="acts"><button class="btn g w" onclick="confirmDone('${id}')">${ic('check')}تأكيد</button>
+     <button class="btn sec" onclick="dlg.close()">إلغاء</button></div>`);
 }
 function confirmDone(id){
   const i=S.mnt.find(x=>x.id===id);
@@ -272,27 +556,37 @@ function confirmDone(id){
   i.lastKm=odo; i.lastDate=date;
   if(odo>S.v.odo) S.v.odo=odo;
   if(!isNaN(amt)&&amt>0){
-    const cat = /زيت/.test(i.name)?'زيت محرك' : /فلتر/.test(i.name)?'فلاتر' : 'صيانة وأجور';
+    const cat=/زيت/.test(i.name)?'زيت محرك':/فلتر/.test(i.name)?'فلاتر':'صيانة وأجور';
     S.exp.push({id:uid(),cat,amt,date,odo,note:i.name});
   }
   save(); dlg.close(); render();
 }
 
-/* ---------- إعدادات ---------- */
+/* ========== إعدادات ========== */
 function vSet(){
-  return `<div class="card"><h2>بيانات السيارة</h2>
+  const km=Math.max(0,S.v.odo-(S.v.startOdo||0));
+  return `<div class="card"><div class="ch"><h2>بيانات السيارة</h2>${ic('car')}</div>
     <label>اسم السيارة</label><input id="s-name" value="${esc(S.v.name)}">
-    <label>العدّاد الحالي (كم)</label><input id="s-odo" type="number" inputmode="numeric" value="${S.v.odo}">
-    <label>عدّاد البداية (لحساب التكلفة لكل كم)</label><input id="s-start" type="number" inputmode="numeric" value="${S.v.startOdo||0}">
+    <div class="two">
+      <div><label>العدّاد الحالي (كم)</label><input id="s-odo" type="number" inputmode="numeric" value="${S.v.odo}"></div>
+      <div><label>عدّاد البداية</label><input id="s-start" type="number" inputmode="numeric" value="${S.v.startOdo||0}"></div>
+    </div>
     <label>رمز العملة</label><input id="s-cur" value="${esc(S.v.cur)}">
-    <div class="mt"><button onclick="saveSet()">حفظ</button></div></div>
-  <div class="card"><h2>النسخ الاحتياطي</h2>
-    <div class="sub">البيانات محفوظة داخل هذا الجهاز فقط. احفظ نسخة احتياطية من وقت لآخر.</div>
-    <div class="row mt"><button class="sec" onclick="exportData()">نسخة احتياطية / استعادة</button>
-    <button class="sec" onclick="document.getElementById('imp').click()">استيراد ملف</button></div>
-    <input id="imp" type="file" accept="application/json" style="display:none" onchange="importData(this)">
-    <div class="mt"><button class="danger" onclick="wipe()">حذف كل البيانات</button></div></div>
-  <div class="card"><h2>معلومات</h2><div class="sub">دفتر السيارة — يعمل دون إنترنت. لإضافته كتطبيق: من قائمة المتصفح اختر «إضافة إلى الشاشة الرئيسية».</div></div>`;
+    <div class="hint">عدّاد البداية هو قراءة العدّاد يوم بدأت التسجيل — تُحسب منه التكلفة لكل كم (حالياً ${nf(km)} كم).</div>
+    <div class="acts"><button class="btn w" onclick="saveSet()">${ic('check')}حفظ</button></div></div>
+
+  <div class="card"><div class="ch"><h2>النسخ الاحتياطي</h2>${ic('box')}</div>
+    <div class="srow">${ic('box')}<span class="sl2">نسخة احتياطية / استعادة</span>
+      <button class="chip" onclick="exportData()">فتح</button></div>
+    <div class="srow">${ic('chart')}<span class="sl2">حجم البيانات</span>
+      <span class="sv num">${S.exp.length} مصروف • ${S.mnt.length} عنصر</span></div>
+    <div class="hint">البيانات محفوظة داخل هذا الجهاز فقط. خُذ نسخة قبل تغيير الهاتف أو حذف التطبيق.</div>
+    <div class="acts"><button class="btn dng w" onclick="wipe()">${ic('trash')}حذف كل البيانات</button></div></div>
+
+  <div class="card"><div class="ch"><h2>عن التطبيق</h2>${ic('dots')}</div>
+    <div class="srow">${ic('car')}<span class="sl2">دفتر السيارة</span><span class="sv">الإصدار 2.0</span></div>
+    <div class="hint">يعمل دون إنترنت بالكامل. لإضافته كتطبيق من المتصفح: قائمة المتصفح ← «إضافة إلى الشاشة الرئيسية».</div></div>
+  <div style="height:8px"></div>`;
 }
 function saveSet(){
   S.v.name=document.getElementById('s-name').value.trim()||'سيارتي';
@@ -302,20 +596,28 @@ function saveSet(){
   save(); render();
 }
 function askOdo(){
-  const v=prompt('قراءة العدّاد الحالية (كم)',S.v.odo);
-  if(v!==null){ const n=parseInt(v); if(!isNaN(n)&&n>=0){ S.v.odo=n; save(); render(); } }
+  openDlg(`<h3>${ic('gauge')}تحديث العدّاد</h3>
+   <label>قراءة العدّاد الحالية (كم)</label>
+   <input id="o-v" type="number" inputmode="numeric" value="${S.v.odo}">
+   <div class="acts"><button class="btn w" onclick="(function(){
+     const n=parseInt(document.getElementById('o-v').value);
+     if(!isNaN(n)&&n>=0){S.v.odo=n;save();} dlg.close();render();})()">${ic('check')}حفظ</button>
+     <button class="btn sec" onclick="dlg.close()">إلغاء</button></div>`);
+  setTimeout(()=>document.getElementById('o-v').select(),250);
 }
 function exportData(){
-  openDlg(`<h3>نسخة احتياطية</h3>
-   <div class="sub">انسخ النص واحفظه في ملاحظاتك أو أرسله لنفسك. للاستعادة: الصق النص هنا واضغط «استعادة».</div>
-   <label>بيانات التطبيق</label><textarea id="bk" rows="7">${esc(JSON.stringify(S))}</textarea>
-   <div class="row mt"><button onclick="copyBk()">نسخ</button><button class="sec" onclick="restoreBk()">استعادة</button></div>
-   <div class="row mt"><button class="sec" onclick="dlFile()">تنزيل ملف</button><button class="sec" onclick="dlg.close()">إغلاق</button></div>`);
+  openDlg(`<h3>${ic('box')}نسخة احتياطية</h3>
+   <div class="hint">انسخ النص واحفظه في ملاحظاتك أو أرسله لنفسك. للاستعادة: الصق النص هنا واضغط «استعادة».</div>
+   <label>بيانات التطبيق</label><textarea id="bk" rows="6">${esc(JSON.stringify(S))}</textarea>
+   <div class="acts"><button class="btn w" onclick="copyBk()">${ic('box')}نسخ</button>
+     <button class="btn sec w" onclick="restoreBk()">استعادة</button></div>
+   <div class="acts"><button class="btn sec w" onclick="dlFile()">تنزيل ملف</button>
+     <button class="btn sec" onclick="dlg.close()">إغلاق</button></div>`);
 }
 function copyBk(){
   const t=document.getElementById('bk'); t.select();
   (navigator.clipboard?navigator.clipboard.writeText(t.value):Promise.reject())
-    .then(()=>alert('تم النسخ')).catch(()=>{ document.execCommand('copy'); alert('تم النسخ'); });
+    .then(()=>alert('تم النسخ')).catch(()=>{ try{document.execCommand('copy');alert('تم النسخ');}catch(e){alert('انسخ النص يدوياً');} });
 }
 function restoreBk(){
   try{ const d=JSON.parse(document.getElementById('bk').value);
@@ -328,24 +630,25 @@ function dlFile(){
   a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:'application/json'}));
   a.download='carcare-backup-'+today()+'.json'; a.click();
 }
-function importData(inp){
-  const f=inp.files[0]; if(!f) return;
-  const r=new FileReader();
-  r.onload=()=>{ try{ const d=JSON.parse(r.result);
-    if(!d.v||!Array.isArray(d.exp)||!Array.isArray(d.mnt)) throw 0;
-    S=d; save(); render(); alert('تم الاستيراد');
-  }catch(e){ alert('ملف غير صالح'); } };
-  r.readAsText(f); inp.value='';
-}
 function wipe(){ if(confirm('سيتم حذف كل المصاريف والصيانات. متابعة؟')){ localStorage.removeItem(K); S=load(); save(); render(); } }
 
-function openDlg(html){ document.getElementById('dlgBody').innerHTML=html; dlg.showModal(); }
+function openDlg(html){ document.getElementById('dlgBody').innerHTML='<div class="grab"></div>'+html; dlg.showModal(); }
+dlg.addEventListener('click',e=>{ if(e.target===dlg) dlg.close(); });
 render();
 
-if(location.hash==='#test'){ // فحص سريع لحسابات الاستحقاق
-  console.assert(addMonths('2026-01-31',1)==='2026-02-28','addMonths');
-  console.assert(dueInfo({km:5000,mo:0,lastKm:10000,lastDate:'2026-01-01'},15000,'2026-01-01').state==='bad','due km');
-  console.log('self-test done');
+if(location.hash==='#demo'){ // بيانات تجريبية للمعاينة فقط
+  S.v={name:'باجيرو 6G74',odo:187400,startOdo:150000,cur:'ل.س'};
+  const T=today().slice(0,8);
+  S.exp=[['وقود',320000,'2'],['زيت محرك',480000,'5'],['قطع غيار',150000,'7'],['وقود',310000,'9'],
+         ['غسيل',25000,'11'],['فلاتر',90000,'14'],['إطارات',1200000,'16'],['وقود',335000,'18'],
+         ['تأمين وأوراق',400000,'20'],['صيانة وأجور',260000,'22']]
+    .map(([c,a,d],i)=>({id:'d'+i,cat:c,amt:a,date:T+d.padStart(2,'0'),odo:187000+i*40,note:''}));
+  const pm=addMonths(today(),-1), pm2=addMonths(today(),-2);
+  S.exp.push({id:'p1',cat:'وقود',amt:900000,date:pm,odo:186000,note:''},
+             {id:'p2',cat:'صيانة وأجور',amt:350000,date:pm2,odo:184000,note:'تبديل فحمات'});
+  S.mnt=S.mnt.map((m,i)=>({...m,lastKm:187400-[4900,7000,3000,14000,29000,24000,12000,20000,30000,9800][i],
+    lastDate:addMonths(today(),-[6,3,8,11,20,14,9,18,26,2][i])}));
+  render();
 }
 </script>
 </body>
